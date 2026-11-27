@@ -13,12 +13,19 @@
   <h1>¡JAVIER Y LOS<br><span style="color:#14a9d4">MUNDOS 3D!</span></h1>
   <p class="subtitle">Completa un mundo cada vez: recoge sus 3 piezas, llega a la meta y desbloquea el siguiente. Circuito Central, Jungla Digital, Ciudad Neón, Océano de Cristal y Fábrica de Juguetes tienen recorridos y escenarios propios.</p>
   <div style="font-weight:900;color:#315b72;letter-spacing:.08em">TU AVENTURERO</div>
-  <div id="hero-card"><div class="avatar"><i class="body"></i></div><div><strong>Javier</strong><small>Explorador de cinco mundos<br>Habilidad: impulso turbo ⚡</small></div></div>
+  <div id="hero-card">
+    <div class="avatar"><i class="body"></i></div>
+    <div><strong>Javier</strong><small>Explorador de cinco mundos<br>Habilidad: impulso turbo ⚡</small></div>
+  </div>
   <div class="menu-actions"><button class="primary" id="play">▶ JUGAR</button><button class="secondary" id="fullscreen">⛶ PANTALLA COMPLETA</button></div>
   <div id="startHint">WASD / flechas mover · ESPACIO saltar · ratón arrastrar cámara · rueda zoom · MAYÚS correr · Q impulso · C centrar cámara · ¡salta los obstáculos!</div>
   <div id="soundState">🔊 Sonido activado · Funciona sin Internet</div>
 </div></div>
-<div id="hud"><div class="hud-top"><div class="hud-card"><div class="world-heading"><img id="worldIcon" src="assets/worlds/circuitos.svg" alt=""><div><div id="worldName">MUNDO 1 / 5 · CIRCUITO CENTRAL</div><div id="objective">Recoge las 3 piezas de este nivel y llega a la meta.</div></div></div></div><div class="hud-card" id="collect">⚙ <span id="count">0</span> / <span id="countMax">3</span></div></div><div id="ability">Q · Impulso turbo</div><div id="hud-tools"><button id="mute" type="button">🔊 Sonido</button><button id="fullHud" type="button">⛶ Pantalla completa</button></div></div>
+<div id="hud">
+ <div class="hud-top"><div class="hud-card"><div class="world-heading"><img id="worldIcon" src="assets/worlds/circuitos.svg" alt=""><div><div id="worldName">MUNDO 1 / 5 · CIRCUITO CENTRAL</div><div id="objective">Recoge las 3 piezas de este nivel y llega a la meta.</div></div></div></div><div class="hud-card" id="collect">⚙ <span id="count">0</span> / <span id="countMax">3</span></div></div>
+ <div id="ability">Q · Impulso turbo</div>
+ <div id="hud-tools"><button id="mute" type="button">🔊 Sonido</button><button id="fullHud" type="button">⛶ Pantalla completa</button></div>
+</div>
 <div id="toast"></div><div id="help">WASD / Flechas · ESPACIO saltar · Ratón: girar cámara · Rueda: zoom · C: centrar cámara · MAYÚS correr · Q turbo · ESC pausa · M sonido</div>
 <div id="overlay"><div class="overlay-card panel"><div class="kicker" id="overKicker">PAUSA</div><h2 id="overTitle">¡Un momento!</h2><p id="overText">Tómate tu tiempo.</p><button class="primary" id="resume">CONTINUAR</button> <button id="restart">REINICIAR</button></div></div>
 <script src="js/cargar_motor.js"></script>
