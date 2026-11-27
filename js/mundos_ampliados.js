@@ -175,7 +175,7 @@ function init(){
  window.addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
  canvas.addEventListener("contextmenu",e=>{e.preventDefault();e.stopPropagation()});
  canvas.addEventListener("dragstart",e=>e.preventDefault());
- canvas.addEventListener("pointerdown",e=>{if(e.button===2){e.preventDefault();return;}clearControls();mouseDown=true;dragX=e.clientX;dragY=e.clientY;canvas.setPointerCapture?.(e.pointerId)});
+ canvas.addEventListener("pointerdown",e=>{e.preventDefault();clearControls();mouseDown=true;dragX=e.clientX;dragY=e.clientY;canvas.setPointerCapture?.(e.pointerId)});
  window.addEventListener("pointerup",()=>mouseDown=false);window.addEventListener("pointercancel",()=>mouseDown=false);window.addEventListener("pointermove",e=>{if(mouseDown&&playing&&!paused){yaw-=(e.clientX-dragX)*.0055;pitch=clamp(pitch+(e.clientY-dragY)*.005, .30, 1.05);dragX=e.clientX;dragY=e.clientY}});
  canvas.addEventListener("wheel",e=>{camDist=clamp(camDist+e.deltaY*.008,8,17)},{passive:true});
  document.addEventListener("contextmenu",e=>{if(playing){e.preventDefault();e.stopPropagation()}});
