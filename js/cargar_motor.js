@@ -9,7 +9,7 @@
     const sourceUrl = new URL("juego.js.gz.b64", document.currentScript.src);
     const response = await fetch(sourceUrl);
     if (!response.ok) throw new Error("no se ha encontrado js/juego.js.gz.b64 (" + response.status + ")");
-    const encoded = (await response.text()).replace(/\\s+/g, "");
+    const encoded = (await response.text()).replace(/\s+/g, "");
     const raw = atob(encoded);
     const compressed = new Uint8Array(raw.length);
     for (let i = 0; i < raw.length; i++) compressed[i] = raw.charCodeAt(i);
