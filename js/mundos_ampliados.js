@@ -176,7 +176,7 @@ function update(dt){
  const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
  const moving=forward!==0||side!==0;let speed=(keys.ShiftLeft||keys.ShiftRight?12.5:8.2)*(keys.KeyQ?1.8:1);
  let len=Math.hypot(forward,side)||1;const f=forward/len,s=side/len;
- const dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*speed*dt,dz=(Math.cos(yaw)*f-Math.sin(yaw)*s)*speed*dt;
+ const dx=(Math.sin(yaw)*f-Math.cos(yaw)*s)*speed*dt,dz=(Math.cos(yaw)*f+Math.sin(yaw)*s)*speed*dt;
  hero.position.x=clamp(hero.position.x+dx,-47,47);hero.position.z=clamp(hero.position.z+dz,-30,30);
  if(moving){hero.rotation.y=Math.atan2(dx,dz);const swing=Math.sin(clock.elapsedTime*10)*.62*(keys.KeyQ?1.35:1);heroParts.leftLeg.rotation.x=swing;heroParts.rightLeg.rotation.x=-swing;heroParts.leftArm.rotation.x=-swing*.75;heroParts.rightArm.rotation.x=swing*.75}else{for(const k of ["leftLeg","rightLeg","leftArm","rightArm"])heroParts[k].rotation.x+=(0-heroParts[k].rotation.x)*Math.min(1,dt*9)}
  const oldY=hero.position.y;if(keys.Space&&onGround){velY=9.4;onGround=false}velY-=22*dt;hero.position.y+=velY*dt;
