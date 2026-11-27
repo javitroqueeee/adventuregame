@@ -1,7 +1,7 @@
 (()=>{
 "use strict";
 const canvas=document.querySelector("#game"),menu=document.querySelector("#menu"),hud=document.querySelector("#hud"),overlay=document.querySelector("#overlay");
-let THREE,scene,camera,renderer,hero,clock,playing=false,world=0,parts=0,keys={},mouseDown=false,dragX=0,dragY=0,yaw=0,pitch=.22,camDist=10,velY=0,onGround=true,paused=false,worldGroup,collectibles=[],platforms=[],solidObstacles=[],goal,portalParts=[],heroParts={},soundOn=true,nextLevel=false,toastTimer=0,ambientPoints=null,ambientBase=null,ambientPhase=null;
+let THREE,scene,camera,renderer,hero,clock,playing=false,world=0,parts=0,keys={},mouseDown=false,dragX=0,dragY=0,yaw=Math.PI/2,pitch=.22,camDist=10,velY=0,onGround=true,paused=false,worldGroup,collectibles=[],platforms=[],goal,portalParts=[],heroParts={},soundOn=true,nextLevel=false,toastTimer=0,ambientPoints=null,ambientBase=null,ambientPhase=null;
 const names=["CIRCUITO CENTRAL","JUNGLA DIGITAL","CIUDAD NEÓN","OCÉANO DE CRISTAL","FÁBRICA DE JUGUETES"];
 const worlds=[
  {sky:0x9acde5,fog:0x9acde5,ground:0x58785d,path:0xb8b09a,accent:0x42c8d8,emissive:0x087d93,kind:"circuit"},
@@ -21,7 +21,7 @@ function sphere(parent,x,y,z,rx,ry,rz,material){const m=new THREE.Mesh(new THREE
 function cylinder(parent,x,y,z,rt,rb,h,material,segments=16){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,segments),material);m.position.set(x,y,z);return add(parent,m)}
 function cone(parent,x,y,z,r,h,material,segments=9){const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,segments),material);m.position.set(x,y,z);return add(parent,m)}
 function torus(parent,x,y,z,r,t,material,rotY=0){const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,14,56),material);m.position.set(x,y,z);m.rotation.y=rotY;return add(parent,m)}
-function clearWorld(){if(worldGroup)scene.remove(worldGroup);worldGroup=new THREE.Group();scene.add(worldGroup);collectibles=[];platforms=[];solidObstacles=[];portalParts=[];ambientPoints=null;ambientBase=null;ambientPhase=null}
+function clearWorld(){if(worldGroup)scene.remove(worldGroup);worldGroup=new THREE.Group();scene.add(worldGroup);collectibles=[];platforms=[];portalParts=[];ambientPoints=null;ambientBase=null;ambientPhase=null}
 function makePath(cfg){
  const pts=[new THREE.Vector3(-43,0,0),new THREE.Vector3(-30,0,0),new THREE.Vector3(-17,0,1.5),new THREE.Vector3(-4,0,2),new THREE.Vector3(10,0,-1),new THREE.Vector3(25,0,-.5),new THREE.Vector3(42,0,0)];
  const curve=new THREE.CatmullRomCurve3(pts),verts=[],uv=[],indices=[],steps=160,width=2.5;
@@ -93,7 +93,6 @@ function createAmbient(){
  const material=new THREE.PointsMaterial({color:cfg.accent,size:world===2 ? .24 : .19,map:texture,transparent:true,opacity:.52,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
  ambientPoints=new THREE.Points(geometry,material);worldGroup.add(ambientPoints);
 }
-function createObstacle(x,z,w,h,d,color){const body=box(worldGroup,x,h/2,z,w,h,d,mat(color,.68,.12));solidObstacles.push({x,z,w,d,h,mesh:body});box(worldGroup,x,h+.035,z,w+.08,.07,d+.08,mat(worlds[world].accent,.38,.2,worlds[world].emissive,.2));return body}
 function createPlatform(x,y,z,w=4.2,d=4.2){
  const m=world===2?mat(0x474763,.3,.45):world===3?mat(0x91d9d5,.24,.3,0x3aafb0,.16):mat(worlds[world].accent,.36,.25);
  const p=box(worldGroup,x,y-.22,z,w,.44,d,m);const top=box(worldGroup,x,y+.015,z,w-.16,.08,d-.16,mat(world===1?0x789f5d:world===4?0xf3cb83:0xd6e5e8,.78,.04));platforms.push({x,z,w,d,top:y+.055});
@@ -123,7 +122,7 @@ function buildWorld(){
  const props=[[-19,1.1,3.8,4.4],[-5,1.5,-3.9,4.2],[9,1.05,4.1,4.3],[23,1.7,-3.8,4.5]];
  props.forEach(p=>createPlatform(p[0],p[1],p[2],p[3],p[3]));
  for(let i=0;i<5;i++){const x=-29+i*14.1,z=[0,.8,1.2,-.5,0][i];makeCollectible(x,z,i)}
- buildPortal();const obstacleColor=world===2?0x4b4d63:world===3?0x77c8ce:world===4?0xb87b44:world===1?0x527f46:0x738999;createObstacle(-32,2.1,2.4,.65,1.3,obstacleColor);createObstacle(-21,-2.1,2.2,.72,1.3,obstacleColor);createObstacle(-9,2.25,2.6,.8,1.3,obstacleColor);createObstacle(5,-2.1,2.2,.65,1.25,obstacleColor);createObstacle(19,2.15,2.5,.75,1.3,obstacleColor);createObstacle(29,-2.2,2.2,.65,1.25,obstacleColor);hero.position.set(-42,0,0);hero.rotation.set(0,0,0);velY=0;onGround=true;yaw=0;parts=0;keys={};
+ buildPortal();hero.position.set(-42,0,0);hero.rotation.set(0,Math.PI/2,0);velY=0;onGround=true;yaw=Math.PI/2;parts=0;keys={};
  document.querySelector("#worldName").textContent="MUNDO "+(world+1)+" / 5 · "+names[world];document.querySelector("#worldIcon").src="assets/worlds/"+["circuitos","jungla","neon","oceano","fabrica"][world]+".svg";document.querySelector("#objective").textContent="Encuentra los 5 núcleos y activa el portal.";document.querySelector("#count").textContent="0";document.querySelector("#countMax").textContent="5";
 }
 function capsule(parent,r,len,material){const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,5,10),material);return add(parent,m)}
@@ -163,7 +162,7 @@ function init(){
  canvas.addEventListener("pointerdown",e=>{mouseDown=true;dragX=e.clientX;dragY=e.clientY;canvas.setPointerCapture?.(e.pointerId)});
  window.addEventListener("pointerup",()=>mouseDown=false);window.addEventListener("pointercancel",()=>mouseDown=false);window.addEventListener("pointermove",e=>{if(mouseDown&&playing&&!paused){yaw-=(e.clientX-dragX)*.0055;pitch=clamp(pitch-(e.clientY-dragY)*.005, -.42, 1.05);dragX=e.clientX;dragY=e.clientY}});
  canvas.addEventListener("wheel",e=>{camDist=clamp(camDist+e.deltaY*.008,5,15)},{passive:true});
- window.addEventListener("keydown",e=>{keys[e.code]=true;if(e.code==="Space")e.preventDefault();if(e.code==="Escape"&&playing){paused=!paused;overlay.style.display=paused?"grid":"none";document.querySelector("#overKicker").textContent="PAUSA";document.querySelector("#overTitle").textContent="Respira un momento";document.querySelector("#overText").textContent="Tu aventura seguirá aquí.";document.querySelector("#resume").textContent="CONTINUAR";document.querySelector("#resume").style.display="inline-block";nextLevel=false}});
+ window.addEventListener("keydown",e=>{keys[e.code]=true;if(e.code==="Space")e.preventDefault();if(e.code==="Escape"&&playing){paused=!paused;keys={};mouseDown=false;overlay.style.display=paused?"grid":"none";document.querySelector("#overKicker").textContent="PAUSA";document.querySelector("#overTitle").textContent="Respira un momento";document.querySelector("#overText").textContent="Tu aventura seguirá aquí.";document.querySelector("#resume").textContent="CONTINUAR";document.querySelector("#resume").style.display="inline-block";nextLevel=false}});
  window.addEventListener("keyup",e=>keys[e.code]=false);window.addEventListener("blur",()=>{keys={};mouseDown=false});document.addEventListener("visibilitychange",()=>{if(document.hidden){keys={};mouseDown=false}});
  document.querySelector("#play").onclick=()=>{playing=true;menu.style.display="none";hud.style.display="block";buildWorld()};
  document.querySelector("#fullscreen").onclick=()=>document.documentElement.requestFullscreen?.();
@@ -178,18 +177,18 @@ function update(dt){
  const moving=forward!==0||side!==0;let speed=(keys.ShiftLeft||keys.ShiftRight?12.5:8.2)*(keys.KeyQ?1.8:1);
  let len=Math.hypot(forward,side)||1;const f=forward/len,s=side/len;
  const dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*speed*dt,dz=(Math.cos(yaw)*f-Math.sin(yaw)*s)*speed*dt;
- const prevX=hero.position.x,prevZ=hero.position.z;hero.position.x=clamp(hero.position.x+dx,-47,47);hero.position.z=clamp(hero.position.z+dz,-30,30);for(const o of solidObstacles){if(Math.abs(hero.position.x-o.x)<o.w/2+.38&&Math.abs(hero.position.z-o.z)<o.d/2+.3&&hero.position.y<o.h-.12){hero.position.x=prevX;hero.position.z=prevZ;break}}
+ hero.position.x=clamp(hero.position.x+dx,-47,47);hero.position.z=clamp(hero.position.z+dz,-30,30);
  if(moving){hero.rotation.y=Math.atan2(dx,dz);const swing=Math.sin(clock.elapsedTime*10)*.62*(keys.KeyQ?1.35:1);heroParts.leftLeg.rotation.x=swing;heroParts.rightLeg.rotation.x=-swing;heroParts.leftArm.rotation.x=-swing*.75;heroParts.rightArm.rotation.x=swing*.75}else{for(const k of ["leftLeg","rightLeg","leftArm","rightArm"])heroParts[k].rotation.x+=(0-heroParts[k].rotation.x)*Math.min(1,dt*9)}
  const oldY=hero.position.y;if(keys.Space&&onGround){velY=9.4;onGround=false}velY-=22*dt;hero.position.y+=velY*dt;
  if(velY<=0){let landed=false;for(const p of platforms){if(oldY>=p.top-.08&&hero.position.y<=p.top&&Math.abs(hero.position.x-p.x)<p.w/2+.24&&Math.abs(hero.position.z-p.z)<p.d/2+.24){hero.position.y=p.top;velY=0;onGround=true;landed=true;break}}if(!landed&&hero.position.y<=0){hero.position.y=0;velY=0;onGround=true}}
- if(keys.KeyC){yaw=0;pitch=.22;keys.KeyC=false}
+ if(keys.KeyC){yaw=Math.PI/2;pitch=.22;keys.KeyC=false}
  for(const c of collectibles){if(c.active){c.group.rotation.y+=dt*.85;c.ring.rotation.x+=dt*.7;c.halo.rotation.z-=dt*.8;c.group.position.y=c.baseY+Math.sin(clock.elapsedTime*2+c.phase)*.18;if(hero.position.distanceTo(c.group.position)<1.9){c.active=false;c.group.visible=false;parts++;document.querySelector("#count").textContent=String(parts);toast("Núcleo conseguido · "+parts+"/5")}}}
  if(parts===5&&hero.position.distanceTo(goal)<3.1){paused=true;nextLevel=true;overlay.style.display="grid";document.querySelector("#overKicker").textContent="PORTAL ACTIVADO";document.querySelector("#overTitle").textContent=world===4?"¡Mundos completados!":"¡Mundo superado!";document.querySelector("#overText").textContent=world===4?"Has recorrido los cinco mundos. ¡Gran aventura!":"El siguiente mundo te espera: "+names[world+1];document.querySelector("#resume").textContent=world===4?"VOLVER A EMPEZAR":"SIGUIENTE MUNDO";document.querySelector("#resume").style.display=world===4?"none":"inline-block";if(world===4){document.querySelector("#restart").textContent="REPETIR AVENTURA"}else{world++}}
 }
 function animate(){
  requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
  if(playing&&!paused)update(dt);
- if(playing){for(const p of portalParts){p.rotation.y+=dt*.45}if(ambientPoints){const a=ambientPoints.geometry.attributes.position.array;for(let i=0;i<ambientPhase.length;i++){const k=i*3,phase=ambientPhase[i],t=clock.elapsedTime*.55+phase;a[k]=ambientBase[k]+Math.sin(t*.7)*.22;a[k+1]=world===3 ? .35+((ambientBase[k+1]+clock.elapsedTime*.58)%7.5) : ambientBase[k+1]+Math.sin(t)*.32;a[k+2]=ambientBase[k+2]+Math.cos(t*.8)*.2}ambientPoints.geometry.attributes.position.needsUpdate=true}const horizontal=camDist*Math.cos(pitch),backX=hero.position.x-Math.sin(yaw)*horizontal,backZ=hero.position.z-Math.cos(yaw)*horizontal;const desired=new THREE.Vector3(backX,hero.position.y+1.25+Math.sin(pitch)*camDist,backZ);camera.position.lerp(desired,1-Math.exp(-30*dt));camera.lookAt(hero.position.x,hero.position.y+1.25,hero.position.z);renderer.render(scene,camera)}
+ if(playing){for(const p of portalParts){p.rotation.y+=dt*.45}if(ambientPoints){const a=ambientPoints.geometry.attributes.position.array;for(let i=0;i<ambientPhase.length;i++){const k=i*3,phase=ambientPhase[i],t=clock.elapsedTime*.55+phase;a[k]=ambientBase[k]+Math.sin(t*.7)*.22;a[k+1]=world===3 ? .35+((ambientBase[k+1]+clock.elapsedTime*.58)%7.5) : ambientBase[k+1]+Math.sin(t)*.32;a[k+2]=ambientBase[k+2]+Math.cos(t*.8)*.2}ambientPoints.geometry.attributes.position.needsUpdate=true}const horizontal=camDist*Math.cos(pitch),backX=hero.position.x-Math.sin(yaw)*horizontal,backZ=hero.position.z-Math.cos(yaw)*horizontal;const desired=new THREE.Vector3(backX,hero.position.y+1.25+Math.sin(pitch)*camDist,backZ);camera.position.lerp(desired,1-Math.exp(-42*dt));camera.lookAt(hero.position.x,hero.position.y+1.25,hero.position.z);renderer.render(scene,camera)}
  else renderer.render(scene,camera);
 }
 loadThree().then(t=>{THREE=t;init()}).catch(e=>{const b=document.createElement("div");b.style.cssText="position:fixed;inset:auto 16px 16px;background:#fff0ee;color:#7a261b;padding:18px;border-radius:16px;z-index:99;font:16px system-ui";b.textContent=e.message;document.body.appendChild(b)});
