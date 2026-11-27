@@ -1,0 +1,73 @@
+JAVIER Y LOS MUNDOS 3D — EDICIÓN LLIUREX
+========================================
+
+QUÉ ES
+------
+Una aventura de plataformas 3D real para navegador. Tiene geometría 3D,
+perspectiva y cámara en tercera persona que sigue a Javier. Puedes girar la
+cámara con el ratón y acercar o alejar la vista.
+
+LOS CINCO MUNDOS
+----------------
+1. Circuito Central: plataformas tecnológicas y barras móviles.
+2. Jungla Digital: palmeras, setas gigantes y obstáculos.
+3. Ciudad Neón: rascacielos, luces y barreras mecánicas.
+4. Océano de Cristal: corales, perlas y plataformas acuáticas.
+5. Fábrica de Juguetes: bloques gigantes y engranajes.
+
+El recorrido tiene 35 plataformas, 15 piezas para reconstruir el robot,
+15 obstáculos y un punto de control al principio de cada mundo. Las nubes
+quedan altas y lejos, a los lados del recorrido.
+
+CÓMO ABRIRLO EN LLIUREX
+-----------------------
+1. Extrae el ZIP completo en una carpeta.
+2. Entra en «Aventura_3D_LliureX».
+3. Haz doble clic en «Jugar_en_LliureX.sh».
+4. Si el sistema pregunta, selecciona «Ejecutar».
+5. Se abrirá Firefox o Chromium. Pulsa JUGAR.
+
+Si el doble clic abre el archivo como texto:
+- Clic derecho en Jugar_en_LliureX.sh → Propiedades → Permisos.
+- Activa «Permitir ejecutar el archivo como un programa».
+- O ejecuta ./Jugar_en_LliureX.sh desde una terminal en esa carpeta.
+
+REQUISITOS
+----------
+- LliureX/Linux de escritorio.
+- Firefox o Chromium actualizado.
+- WebGL 1 habilitado y controlador gráfico compatible.
+- No necesita Internet ni librerías externas.
+
+CONTROLES
+---------
+WASD / flechas       Moverse relativo a la cámara
+ESPACIO              Saltar obstáculos y huecos
+MAYÚS                Correr
+Q                    Impulso turbo
+Arrastrar el ratón   Girar la cámara
+Rueda del ratón      Acercar / alejar cámara
+C                    Centrar cámara detrás de Javier
+ESC                  Pausar / continuar
+M                    Activar / silenciar sonidos
+F                    Pantalla completa
+
+OBJETIVO
+--------
+Recorre los cinco mundos, recoge las 15 piezas y llega al portal final.
+Salta las barras, rodea los bloques y evita los rodillos. Hay un punto de
+control al comienzo de cada mundo; si te caes, vuelves al último guardado.
+
+ACCESO DIRECTO EN EL ESCRITORIO
+-------------------------------
+Ejecuta «Instalar_acceso_directo.sh». Creará un icono en Escritorio/Desktop.
+
+CARPETAS
+--------
+assets/images/       Ilustración de portada.
+assets/icons/        Icono del juego.
+assets/worlds/       Iconos de los cinco mundos.
+css/                 Apariencia de la interfaz.
+js/                  Motor 3D y lógica.
+docs/                Controles, mundos y estructura.
+pruebas/             Validador y pruebas automatizadas.
