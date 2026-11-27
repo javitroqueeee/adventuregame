@@ -26,7 +26,7 @@ function makePath(cfg){
  const pts=[new THREE.Vector3(-43,0,0),new THREE.Vector3(-30,0,0),new THREE.Vector3(-17,0,1.5),new THREE.Vector3(-4,0,2),new THREE.Vector3(10,0,-1),new THREE.Vector3(25,0,-.5),new THREE.Vector3(42,0,0)];
  const curve=new THREE.CatmullRomCurve3(pts),verts=[],uv=[],indices=[],steps=160,width=2.5;
  for(let i=0;i<=steps;i++){const p=curve.getPointAt(i/steps),t=curve.getTangentAt(i/steps),side=new THREE.Vector3(-t.z,0,t.x).normalize();for(const s of [-1,1]){verts.push(p.x+side.x*width,p.y+.035,p.z+side.z*width);uv.push(i/steps*18,(s+1)/2)}if(i<steps){const a=i*2;indices.push(a,a+1,a+2,a+1,a+3,a+2)}}
- const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(verts,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();const mesh=new THREE.Mesh(g,mat(cfg.path,.94,.02));worldGroup.add(mesh);mesh.receiveShadow=true;
+ const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(verts,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();const mesh=new THREE.Mesh(g,textured(cfg.path,0,8));worldGroup.add(mesh);mesh.receiveShadow=true;
  const edgeMat=mat(cfg.accent,.35,.3,cfg.emissive,.2);
  for(const side of [-1,1]){const edgePts=[];for(let i=0;i<=steps;i+=3){const p=curve.getPointAt(i/steps),t=curve.getTangentAt(i/steps);edgePts.push(new THREE.Vector3(p.x-t.z*width*side,.09,p.z+t.x*width*side))}const edge=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(edgePts),100,.045,7,false),edgeMat);worldGroup.add(edge)}
 }
@@ -61,7 +61,7 @@ function decorateWorld(cfg){
   const coral=mat(0xf18a7d,.48,.08);for(let i=0;i<16;i++){const x=-40+i*5,z=i%2?6.2:-6.2;for(let b=0;b<3;b++){const branch=cylinder(worldGroup,x+b*.22,.5,z,.11,.17,1.2,coral,7);branch.rotation.z=(b-1)*.38}}
   for(let i=0;i<12;i++){const x=-38+i*7,z=i%2?12:-13;const rock=sphere(worldGroup,x,.5,z,2,.75,1.6,mat(0x7d9d9a,.93));rock.rotation.y=i}
  }else{
-  const wood=mat(0x91613d,.78,.08);for(let i=0;i<14;i++){const x=-42+i*6.4;box(worldGroup,x,.18,7.2,3.4,.36,2,wood);box(worldGroup,x,.18,-7.2,3.4,.36,2,wood)}
+  const wood=textured(0x91613d,0,10);for(let i=0;i<14;i++){const x=-42+i*6.4;box(worldGroup,x,.18,7.2,3.4,.36,2,wood);box(worldGroup,x,.18,-7.2,3.4,.36,2,wood)}
   for(let i=0;i<9;i++){const x=-35+i*9,z=i%2?6.1:-6.1;makeGear(x,z,1.15+(i%3)*.25,[0xffbd51,0xd78a4c,0x75b4b1][i%3])}
   for(let i=0;i<12;i++){const x=-40+(i*17%80),z=(i%2?1:-1)*(9+(i*7%7));const c=box(worldGroup,x,1.2,z,2.2,2.4,2.2,mat([0xd76b51,0x5c94cb,0xe6b84f,0x6eaa78][i%4],.48,.08));c.rotation.y=i*.4;box(worldGroup,x,2.45,z,2.4,.18,2.4,mat(0xf0d4a0,.62,.03))}
  }
@@ -166,8 +166,8 @@ function createHero(){
 function init(){
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,220);
- scene.add(new THREE.HemisphereLight(0xeaf6ff,0x53604d,1.65));scene.add(new THREE.AmbientLight(0xffffff,.3));
- const sun=new THREE.DirectionalLight(0xfff0d7,2.7);sun.position.set(-24,38,-18);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-48;sun.shadow.camera.right=48;sun.shadow.camera.top=48;sun.shadow.camera.bottom=-48;sun.shadow.bias=-.00015;scene.add(sun);
+ scene.add(new THREE.HemisphereLight(0xeaf6ff,0x53604d,1.45));scene.add(new THREE.AmbientLight(0xffffff,.22));
+ const sun=new THREE.DirectionalLight(0xfff0d7,2.45);sun.position.set(-24,38,-18);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-48;sun.shadow.camera.right=48;sun.shadow.camera.top=48;sun.shadow.camera.bottom=-48;sun.shadow.bias=-.00015;scene.add(sun);
  const rim=new THREE.DirectionalLight(0x8edfff,.65);rim.position.set(20,12,25);scene.add(rim);
  createHero();clock=new THREE.Clock();buildWorld();
  window.addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
