@@ -1,0 +1,24 @@
+CONTROLES — JAVIER Y LOS MUNDOS 3D
+==================================
+
+W / Flecha arriba       Avanzar hacia donde mira la cámara
+S / Flecha abajo        Retroceder
+A / Flecha izquierda    Moverse a la izquierda
+D / Flecha derecha      Moverse a la derecha
+ESPACIO                 Saltar
+MAYÚS                   Correr
+Q                       Impulso turbo
+RATÓN (arrastrar)       Girar la cámara alrededor de Javier
+RUEDA DEL RATÓN         Acercar o alejar la cámara
+C                       Centrar la cámara detrás de Javier
+ESC                     Pausar / continuar
+M                       Activar / silenciar sonidos
+F                       Pantalla completa
+
+OBJETIVO
+--------
+Completa los cinco mundos en orden, uno por uno. En cada mundo recoge sus
+3 piezas y alcanza su propia meta. Cuando aparezca la pantalla «MUNDO
+COMPLETADO», pulsa ESPACIO, INTRO o el botón para entrar al siguiente nivel.
+Hay un punto de control al principio de cada mundo. Si te caes, vuelves al
+último punto de control. Los obstáculos se pueden saltar o rodear.
