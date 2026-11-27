@@ -1,0 +1,37 @@
+:root{--ink:#12304a;--blue:#18a9d6;--cyan:#6ee7f5;--pink:#ff78b7;--gold:#ffcf55}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#85dafa;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:var(--ink)}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;cursor:grab;touch-action:none}#game:active{cursor:grabbing}
+#vignette{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(18,86,135,.06),transparent 30%,rgba(9,65,112,.10));}
+.panel{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(231,249,255,.88));border:2px solid rgba(255,255,255,.9);box-shadow:0 18px 55px rgba(16,74,112,.22),inset 0 1px 0 white;border-radius:26px;backdrop-filter:blur(14px)}
+#menu{position:fixed;inset:0;display:grid;align-items:center;justify-items:end;padding:clamp(12px,3vw,42px);background:linear-gradient(90deg,rgba(5,44,76,.02) 0%,rgba(5,44,76,.08) 38%,rgba(5,44,76,.22) 100%),url('../assets/images/portada_circuitos.webp') center center/cover no-repeat;}
+.menu-card{width:min(570px,95vw);padding:clamp(17px,2.4vw,30px);max-height:94vh;overflow:auto;text-align:center;margin-right:clamp(0px,1vw,18px);background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(231,249,255,.86));}
+.kicker{font-size:12px;letter-spacing:.22em;font-weight:900;color:#1787b5;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,68px);line-height:.96;margin:8px 0 8px;letter-spacing:-.055em;color:#103653;text-shadow:0 3px 0 rgba(255,255,255,.9)}
+.subtitle{font-size:clamp(14px,2vw,18px);color:#52758b;margin:0 auto 18px;max-width:620px}
+#hero-card{width:min(245px,80vw);margin:18px auto 20px;padding:14px 18px;border:2px solid #bcebf7;border-radius:22px;background:linear-gradient(145deg,#f5fdff,#dff7ff);box-shadow:0 10px 26px #2385a522;display:grid;grid-template-columns:76px 1fr;align-items:center;gap:14px;text-align:left}
+.avatar{height:76px;width:76px;border-radius:24px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,#63d5ff,#167cb9);box-shadow:inset 0 2px 6px #ffffff77,0 5px 12px #16445d22}
+.avatar:before{content:"";position:absolute;width:49px;height:49px;left:13px;top:7px;border-radius:48% 48% 44% 44%;background:#ffcfaa;border:3px solid rgba(255,255,255,.8);box-shadow:inset 0 -6px #d98d7180}
+.avatar:after{content:"●  ●";white-space:pre;position:absolute;top:27px;left:23px;font-size:10px;letter-spacing:6px;color:#15394a;text-shadow:0 0 1px white}
+.avatar .body{position:absolute;width:58px;height:34px;border-radius:22px 22px 10px 10px;bottom:-4px;background:#168fca;border:3px solid #ffffffdd}
+#hero-card strong{display:block;font-size:17px;color:#174663}#hero-card small{display:block;color:#638398;font-size:11px;line-height:1.3;margin-top:4px}
+button{border:0;border-radius:16px;padding:13px 22px;font-weight:900;font-size:16px;cursor:pointer;color:#123b55;background:linear-gradient(180deg,#fff,#e7f7ff);box-shadow:0 5px 0 #b9dbe9,0 9px 20px #1c6c9220;transition:.12s transform,.12s filter}button:hover{filter:brightness(1.03);transform:translateY(-2px)}button:active{transform:translateY(3px);box-shadow:0 2px 0 #b9dbe9}button.primary{color:white;background:linear-gradient(180deg,#28c2e6,#078dbf);box-shadow:0 5px 0 #086d9a,0 10px 22px #0e92c744;padding:14px 35px}
+#startHint{font-size:11px;color:#7191a3;margin-top:12px}
+.menu-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:5px}
+button.secondary{padding:12px 16px;font-size:13px;background:linear-gradient(180deg,#faffff,#def4fc);box-shadow:0 4px 0 #b9dbe9}
+#soundState{font-size:11px;color:#5e8294;margin-top:8px}
+#hud-tools{position:absolute;right:17px;bottom:17px;pointer-events:auto;display:flex;gap:8px}
+#hud-tools button{font-size:12px;padding:8px 11px;border-radius:12px}
+#help{bottom:66px}
+@media(max-width:850px){#menu{justify-items:center;background-position:38% center}.menu-card{margin:0;width:min(560px,96vw)} }
+@media(max-height:650px){.menu-card{padding:12px 18px}.kicker{font-size:10px}h1{font-size:clamp(28px,5vw,44px)}#hero-card{margin:8px auto;padding:8px 12px}.avatar{height:58px;width:58px}.subtitle{margin-bottom:8px}}
+#hud{position:fixed;inset:0;pointer-events:none;display:none;padding:17px}
+.hud-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hud-card{padding:10px 15px;border-radius:16px;background:rgba(255,255,255,.87);border:1px solid #ffffff;box-shadow:0 5px 18px #124d6a20;backdrop-filter:blur(8px)}
+#worldName{font-weight:1000;font-size:13px;letter-spacing:.08em;color:#12668c}#objective{font-size:12px;color:#5d7d90;margin-top:3px}.world-heading{display:flex;align-items:center;gap:10px}.world-heading img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 3px 4px #164f6c22)}
+#collect{font-weight:1000;font-size:17px;color:#176b91}#collect span{color:#e5a624}
+#ability{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:10px 16px;border-radius:18px;background:rgba(255,255,255,.9);border:1px solid white;box-shadow:0 6px 20px #164f6c22;font-weight:800;font-size:13px;color:#315b72;white-space:nowrap}
+#toast{position:fixed;left:50%;top:17%;transform:translate(-50%,-10px);opacity:0;transition:.22s;pointer-events:none;background:#103d5a;color:white;border:2px solid #a6efff;border-radius:15px;padding:11px 18px;font-size:14px;font-weight:900;box-shadow:0 9px 28px #103d5a44;z-index:5;text-align:center;max-width:90vw}
+#overlay{position:fixed;inset:0;display:none;place-items:center;padding:18px;background:rgba(15,62,90,.24);backdrop-filter:blur(4px);z-index:8}
+.overlay-card{width:min(480px,94vw);padding:28px;text-align:center}.overlay-card h2{font-size:34px;margin:6px 0;color:#103d5a}.overlay-card p{color:#52758b;line-height:1.5}
+#help{position:fixed;right:17px;bottom:17px;background:#ffffffd9;border:1px solid white;border-radius:12px;padding:8px 12px;font-size:11px;color:#52758b;pointer-events:none;box-shadow:0 4px 14px #164f6c19}
+@media(max-width:650px){.avatar{height:68px;width:68px}#hero-card{grid-template-columns:68px 1fr;width:min(230px,84vw)}.hud-card{padding:8px 10px}#help{display:none}}
