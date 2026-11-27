@@ -90,7 +90,7 @@ function createAmbient(){
  const geometry=new THREE.BufferGeometry();geometry.setAttribute("position",new THREE.BufferAttribute(positions,3));
  const canvas=document.createElement("canvas");canvas.width=canvas.height=64;const ctx=canvas.getContext("2d");const gradient=ctx.createRadialGradient(32,32,0,32,32,31);gradient.addColorStop(0,"rgba(255,255,255,1)");gradient.addColorStop(.24,"rgba(255,255,255,.72)");gradient.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=gradient;ctx.fillRect(0,0,64,64);
  const texture=new THREE.CanvasTexture(canvas),cfg=worlds[world];
- const material=new THREE.PointsMaterial({color:cfg.accent,size:world===2?.24:.19,map:texture,transparent:true,opacity:.52,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
+ const material=new THREE.PointsMaterial({color:cfg.accent,size:world===2 ? .24 : .19,map:texture,transparent:true,opacity:.52,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
  ambientPoints=new THREE.Points(geometry,material);worldGroup.add(ambientPoints);
 }
 function createPlatform(x,y,z,w=4.2,d=4.2){
@@ -188,7 +188,7 @@ function update(dt){
 function animate(){
  requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
  if(playing&&!paused)update(dt);
- if(playing){for(const p of portalParts){p.rotation.y+=dt*.45}if(ambientPoints){const a=ambientPoints.geometry.attributes.position.array;for(let i=0;i<ambientPhase.length;i++){const k=i*3,phase=ambientPhase[i],t=clock.elapsedTime*.55+phase;a[k]=ambientBase[k]+Math.sin(t*.7)*.22;a[k+1]=world===3?.35+((ambientBase[k+1]+clock.elapsedTime*.58)%7.5):ambientBase[k+1]+Math.sin(t)*.32;a[k+2]=ambientBase[k+2]+Math.cos(t*.8)*.2}ambientPoints.geometry.attributes.position.needsUpdate=true}const backX=hero.position.x-Math.sin(yaw)*camDist,backZ=hero.position.z-Math.cos(yaw)*camDist;const desired=new THREE.Vector3(backX,hero.position.y+4.1,backZ);camera.position.lerp(desired,1-Math.exp(-18*dt));camera.lookAt(hero.position.x,hero.position.y+1.25,hero.position.z);renderer.render(scene,camera)}
+ if(playing){for(const p of portalParts){p.rotation.y+=dt*.45}if(ambientPoints){const a=ambientPoints.geometry.attributes.position.array;for(let i=0;i<ambientPhase.length;i++){const k=i*3,phase=ambientPhase[i],t=clock.elapsedTime*.55+phase;a[k]=ambientBase[k]+Math.sin(t*.7)*.22;a[k+1]=world===3 ? .35+((ambientBase[k+1]+clock.elapsedTime*.58)%7.5) : ambientBase[k+1]+Math.sin(t)*.32;a[k+2]=ambientBase[k+2]+Math.cos(t*.8)*.2}ambientPoints.geometry.attributes.position.needsUpdate=true}const backX=hero.position.x-Math.sin(yaw)*camDist,backZ=hero.position.z-Math.cos(yaw)*camDist;const desired=new THREE.Vector3(backX,hero.position.y+4.1,backZ);camera.position.lerp(desired,1-Math.exp(-18*dt));camera.lookAt(hero.position.x,hero.position.y+1.25,hero.position.z);renderer.render(scene,camera)}
  else renderer.render(scene,camera);
 }
 loadThree().then(t=>{THREE=t;init()}).catch(e=>{const b=document.createElement("div");b.style.cssText="position:fixed;inset:auto 16px 16px;background:#fff0ee;color:#7a261b;padding:18px;border-radius:16px;z-index:99;font:16px system-ui";b.textContent=e.message;document.body.appendChild(b)});
