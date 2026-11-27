@@ -11,6 +11,8 @@ const worlds=[
  {sky:0xd6a66f,fog:0xd6a66f,ground:0x76513b,path:0xc98d55,accent:0xffca53,emissive:0xe98725,kind:"factory"}
 ];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const gameKeyCodes=new Set(["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","ShiftLeft","ShiftRight","KeyQ","KeyC"]);
+function clearControls(){keys=Object.create(null);mouseDown=false;}
 function toast(t){const el=document.querySelector("#toast");if(!el)return;el.textContent=t;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2200)}
 function loadThree(){return new Promise((ok,no)=>{if(window.THREE)return ok(window.THREE);const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js";s.onload=()=>window.THREE?ok(window.THREE):no(Error("Three.js no se ha iniciado."));s.onerror=()=>no(Error("No se pudo cargar el motor 3D. Comprueba la conexión a Internet."));document.head.appendChild(s)})}
 function mat(color,rough=.72,metal=.02,emissive=0,glow=0){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,emissive,emissiveIntensity:glow})}
@@ -171,14 +173,18 @@ function init(){
  const rim=new THREE.DirectionalLight(0x8edfff,.65);rim.position.set(20,12,25);scene.add(rim);
  createHero();clock=new THREE.Clock();buildWorld();
  window.addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
- canvas.addEventListener("pointerdown",e=>{mouseDown=true;dragX=e.clientX;dragY=e.clientY;canvas.setPointerCapture?.(e.pointerId)});
+ canvas.addEventListener("contextmenu",e=>{e.preventDefault();e.stopPropagation()});
+ canvas.addEventListener("dragstart",e=>e.preventDefault());
+ canvas.addEventListener("pointerdown",e=>{if(e.button===2){e.preventDefault();return;}clearControls();mouseDown=true;dragX=e.clientX;dragY=e.clientY;canvas.setPointerCapture?.(e.pointerId)});
  window.addEventListener("pointerup",()=>mouseDown=false);window.addEventListener("pointercancel",()=>mouseDown=false);window.addEventListener("pointermove",e=>{if(mouseDown&&playing&&!paused){yaw-=(e.clientX-dragX)*.0055;pitch=clamp(pitch+(e.clientY-dragY)*.005, .30, 1.05);dragX=e.clientX;dragY=e.clientY}});
  canvas.addEventListener("wheel",e=>{camDist=clamp(camDist+e.deltaY*.008,8,17)},{passive:true});
- window.addEventListener("keydown",e=>{keys[e.code]=true;if(e.code==="Space")e.preventDefault();if(e.code==="Escape"&&playing){paused=!paused;keys={};mouseDown=false;overlay.style.display=paused?"grid":"none";document.querySelector("#overKicker").textContent="PAUSA";document.querySelector("#overTitle").textContent="Respira un momento";document.querySelector("#overText").textContent="Tu aventura seguirá aquí.";document.querySelector("#resume").textContent="CONTINUAR";document.querySelector("#resume").style.display="inline-block";nextLevel=false}});
- window.addEventListener("keyup",e=>keys[e.code]=false);window.addEventListener("blur",()=>{keys={};mouseDown=false});document.addEventListener("visibilitychange",()=>{if(document.hidden){keys={};mouseDown=false}});
+ document.addEventListener("contextmenu",e=>{if(playing){e.preventDefault();e.stopPropagation()}});
+ window.addEventListener("keydown",e=>{if(e.code==="Escape"&&playing){paused=!paused;clearControls();overlay.style.display=paused?"grid":"none";document.querySelector("#overKicker").textContent="PAUSA";document.querySelector("#overTitle").textContent="Respira un momento";document.querySelector("#overText").textContent="Tu aventura seguirá aquí.";document.querySelector("#resume").textContent="CONTINUAR";document.querySelector("#resume").style.display="inline-block";nextLevel=false;return;}if(!playing||paused||!gameKeyCodes.has(e.code))return;keys[e.code]=true;if(e.code==="Space"||e.code.startsWith("Arrow"))e.preventDefault();},true);
+ window.addEventListener("keyup",e=>{if(gameKeyCodes.has(e.code)){delete keys[e.code];if(e.code==="Space"||e.code.startsWith("Arrow"))e.preventDefault();}},true);
+ window.addEventListener("blur",clearControls);window.addEventListener("focus",clearControls);window.addEventListener("pagehide",clearControls);document.addEventListener("visibilitychange",()=>{if(document.hidden)clearControls()});
  document.querySelector("#play").onclick=()=>{playing=true;menu.style.display="none";hud.style.display="block";buildWorld()};
  document.querySelector("#fullscreen").onclick=()=>document.documentElement.requestFullscreen?.();
- document.querySelector("#resume").onclick=()=>{if(nextLevel){nextLevel=false;paused=false;overlay.style.display="none";document.querySelector("#resume").textContent="CONTINUAR";buildWorld()}else{paused=false;overlay.style.display="none"}};
+ document.querySelector("#resume").onclick=()=>{if(nextLevel){nextLevel=false;paused=false;clearControls();overlay.style.display="none";document.querySelector("#resume").textContent="CONTINUAR";buildWorld()}else{paused=false;clearControls();overlay.style.display="none"}};
  document.querySelector("#restart").onclick=()=>{world=0;paused=false;nextLevel=false;overlay.style.display="none";document.querySelector("#resume").textContent="CONTINUAR";buildWorld()};
  document.querySelector("#mute").onclick=()=>{soundOn=!soundOn;toast(soundOn?"Sonido activado":"Sonido desactivado")};
  document.querySelector("#fullHud").onclick=()=>document.documentElement.requestFullscreen?.();
@@ -186,11 +192,10 @@ function init(){
 }
 function update(dt){
  const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
- const moving=forward!==0||side!==0;let speed=(keys.ShiftLeft||keys.ShiftRight?12.5:8.2)*(keys.KeyQ?1.8:1);
+ const moving=playing&&!paused&&(forward!==0||side!==0);let speed=(keys.ShiftLeft||keys.ShiftRight?12.5:8.2)*(keys.KeyQ?1.8:1);
  let len=Math.hypot(forward,side)||1;const f=forward/len,s=side/len;
  const dx=(Math.sin(yaw)*f-Math.cos(yaw)*s)*speed*dt,dz=(Math.cos(yaw)*f+Math.sin(yaw)*s)*speed*dt;
- hero.position.x=clamp(hero.position.x+dx,-47,47);hero.position.z=clamp(hero.position.z+dz,-30,30);
- if(moving){hero.rotation.y=Math.atan2(dx,dz);const swing=Math.sin(clock.elapsedTime*10)*.62*(keys.KeyQ?1.35:1);heroParts.leftLeg.rotation.x=swing;heroParts.rightLeg.rotation.x=-swing;heroParts.leftArm.rotation.x=-swing*.75;heroParts.rightArm.rotation.x=swing*.75}else{for(const k of ["leftLeg","rightLeg","leftArm","rightArm"])heroParts[k].rotation.x+=(0-heroParts[k].rotation.x)*Math.min(1,dt*9)}
+ if(moving){hero.position.x=clamp(hero.position.x+dx,-47,47);hero.position.z=clamp(hero.position.z+dz,-30,30);hero.rotation.y=Math.atan2(dx,dz);const swing=Math.sin(clock.elapsedTime*10)*.62*(keys.KeyQ?1.35:1);heroParts.leftLeg.rotation.x=swing;heroParts.rightLeg.rotation.x=-swing;heroParts.leftArm.rotation.x=-swing*.75;heroParts.rightArm.rotation.x=swing*.75}else{for(const k of ["leftLeg","rightLeg","leftArm","rightArm"])heroParts[k].rotation.x+=(0-heroParts[k].rotation.x)*Math.min(1,dt*9)}
  const oldY=hero.position.y;if(keys.Space&&onGround){velY=9.4;onGround=false}velY-=22*dt;hero.position.y+=velY*dt;
  if(velY<=0){let landed=false;for(const p of platforms){if(oldY>=p.top-.08&&hero.position.y<=p.top&&Math.abs(hero.position.x-p.x)<p.w/2+.24&&Math.abs(hero.position.z-p.z)<p.d/2+.24){hero.position.y=p.top;velY=0;onGround=true;landed=true;break}}if(!landed&&hero.position.y<=0){hero.position.y=0;velY=0;onGround=true}}
  if(keys.KeyC){yaw=Math.PI/2;pitch=.48;camDist=12;keys.KeyC=false}
