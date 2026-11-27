@@ -1,0 +1,44 @@
+LOS CINCO MUNDOS — NIVELES SEPARADOS
+===================================
+
+La aventura se juega en orden, un mundo cada vez. Al entrar en un nivel se
+carga únicamente su escenario, sus plataformas, sus adornos y obstáculos.
+
+1. CIRCUITO CENTRAL
+Plataformas tecnológicas, carriles de energía y barras móviles.
+Meta: portal de salida del circuito.
+
+2. JUNGLA DIGITAL
+Palmeras, setas gigantes y plataformas verdes.
+Meta: portal de salida de la jungla.
+
+3. CIUDAD NEÓN
+Rascacielos de colores, luces y barreras mecánicas.
+Meta: portal de salida de la ciudad.
+
+4. OCÉANO DE CRISTAL
+Corales, perlas luminosas y plataformas acuáticas.
+Meta: portal de salida del océano.
+
+5. FÁBRICA DE JUGUETES
+Bloques gigantes, engranajes y maquinaria de colores.
+Meta final: portal y robot guardián.
+
+PROGRESIÓN
+Cada mundo tiene 7 plataformas, 3 piezas y 3 obstáculos. Debes recoger
+las 3 piezas del nivel para activar su portal. Al tocar la meta aparece
+una pantalla de mundo completado y, tras unos segundos, se carga la
+siguiente escena. También puedes pulsar ESPACIO o INTRO para continuar.
+Tras completar la fábrica se muestra la pantalla final de victoria.
+
+En total hay 35 plataformas, 15 piezas, 15 obstáculos y un checkpoint
+al principio de cada nivel. Si Javier cae, reaparece en el último checkpoint.
+
+OBSTÁCULOS
+- Barras móviles: hay que saltarlas o esperar el momento adecuado.
+- Bloques grandes: se pueden rodear o saltar.
+- Rodillos: se mueven de lado a lado; evita tocarlos.
+
+NUBES Y DISTANCIA
+Las nubes están a gran altura y a los laterales del escenario para que no
+tapen las plataformas ni parezca que Javier camina entre ellas.
