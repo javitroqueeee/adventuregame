@@ -68,7 +68,7 @@ function decorateWorld(cfg){
 }
 function scatterGrass(){
  if(world!==0&&world!==1)return;
- const count=190,geometry=new THREE.ConeGeometry(.055,.62,5);geometry.translate(0,.31,0);
+ const count=120,geometry=new THREE.ConeGeometry(.055,.62,5);geometry.translate(0,.31,0);
  const palettes=world===1?[0x327b42,0x4c9850]:[0x4e8d55,0x78a567];
  const meshes=palettes.map(color=>{const mesh=new THREE.InstancedMesh(geometry,mat(color,.98),count);mesh.castShadow=false;mesh.receiveShadow=false;worldGroup.add(mesh);return mesh});
  const dummy=new THREE.Object3D();
@@ -81,7 +81,7 @@ function scatterGrass(){
  meshes.forEach(m=>m.instanceMatrix.needsUpdate=true);
 }
 function createAmbient(){
- const count=world===2?190:world===3?150:115;
+ const count=world===2?125:world===3?100:75;
  const positions=new Float32Array(count*3);ambientBase=new Float32Array(count*3);ambientPhase=new Float32Array(count);
  for(let i=0;i<count;i++){
   const k=i*3;const x=-45+Math.random()*90,y=.4+Math.random()*7.2,z=-16+Math.random()*32;
@@ -129,7 +129,7 @@ function updateCamera(dt=0,snap=false){
  camera.lookAt(target);
 }
 function buildWorld(){
- clearWorld();const cfg=worlds[world];scene.background=new THREE.Color(cfg.sky);scene.fog=new THREE.Fog(cfg.fog,55,145);
+ clearWorld();const cfg=worlds[world];scene.background=new THREE.Color(cfg.sky);scene.fog=new THREE.Fog(cfg.fog,48,125);
  const groundBase=mat(cfg.ground,.94);decorateWorld(cfg);scatterGrass();createAmbient();
  const props=[[-19,1.1,3.8,4.4],[-5,1.5,-3.9,4.2],[9,1.05,4.1,4.3],[23,1.7,-3.8,4.5]];
  props.forEach(p=>createPlatform(p[0],p[1],p[2],p[3],p[3]));
@@ -164,10 +164,10 @@ function createHero(){
  const shadow=new THREE.Mesh(new THREE.CircleGeometry(.65,32),new THREE.MeshBasicMaterial({color:0x12212b,transparent:true,opacity:.22,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.015;hero.add(shadow);heroParts.shadow=shadow;
 }
 function init(){
- renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,220);
  scene.add(new THREE.HemisphereLight(0xeaf6ff,0x53604d,1.65));scene.add(new THREE.AmbientLight(0xffffff,.3));
- const sun=new THREE.DirectionalLight(0xfff0d7,2.7);sun.position.set(-24,38,-18);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=55;sun.shadow.camera.bottom=-55;sun.shadow.bias=-.00015;scene.add(sun);
+ const sun=new THREE.DirectionalLight(0xfff0d7,2.7);sun.position.set(-24,38,-18);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-48;sun.shadow.camera.right=48;sun.shadow.camera.top=48;sun.shadow.camera.bottom=-48;sun.shadow.bias=-.00015;scene.add(sun);
  const rim=new THREE.DirectionalLight(0x8edfff,.65);rim.position.set(20,12,25);scene.add(rim);
  createHero();clock=new THREE.Clock();buildWorld();
  window.addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
