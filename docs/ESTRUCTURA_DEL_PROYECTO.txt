@@ -1,0 +1,20 @@
+ESTRUCTURA DEL PROYECTO
+=======================
+
+index.html                         Página principal del juego.
+Jugar_en_LliureX.sh                 Abridor para LliureX/Linux.
+Instalar_acceso_directo.sh          Crea un icono en el escritorio.
+Comprobar_3D.sh                     Abre el diagnóstico de WebGL.
+Diagnostico_3D.html                 Prueba la compatibilidad WebGL.
+
+assets/images/                     Ilustración de portada.
+assets/icons/                      Icono del juego.
+assets/worlds/                     Iconos SVG de los cinco mundos.
+css/estilos.css                    Estilos del menú y la interfaz.
+js/juego.js.gz.b64                 Motor WebGL comprimido en base64.
+js/cargar_motor.js                 Cargador que descomprime el motor.
+docs/                              Controles, mundos y estructura.
+pruebas/                           Pruebas de lógica y validación.
+
+El juego genera los modelos 3D mediante geometría WebGL local. No utiliza
+librerías CDN ni necesita conexión a Internet.
